@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MICT Prompter</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="app">
+  <aside id="sidebar">
+    <div class="side-header">
+      <h2>Playlist</h2>
+      <div style="display:flex;gap:6px;">
+        <label class="addbtn">+ Images<input type="file" id="fileInput" accept="image/*" multiple hidden></label>
+        <button class="addbtn" id="manualBtn" style="background:var(--accent2);color:#2b0e1e;" title="Open the Lyrics Maker (lyrics_maker.html must be in the same folder)">+ Manual Prompt</button>
+      
+      </div>
+    </div>
+    <div id="list"></div>
+    <div id="remoteBox"></div>
+    <p class="hint">Playlist stays in memory only</p>
+  </aside>
+
+  <main id="main">
+    <div class="topbar">
+      <div id="nowPlaying">No image selected</div>
+      <div id="connStatus"><span class="dot"></span><span id="connText">Output: not open</span></div>
+    </div>
+
+    <div id="previewWrap">
+      <div id="previewFrame">
+        <img id="previewImg" style="display:none;">
+        <div id="previewTextBox"></div>
+        <div id="previewEmpty">Add images or a Manual Prompt to the playlist, then click one to send it to the output window.</div>
+      </div>
+      <div id="progressTrack"><div id="progressFill"></div></div>
+    </div>
+
+    <div class="controls">
+      <div class="row">
+        <button class="ctrlbtn" id="scrollUpBtn">↑ Up</button>
+        <button class="ctrlbtn" id="stopBtn">■ Stop</button>
+        <button class="ctrlbtn" id="scrollDownBtn">↓ Down</button>
+      </div>
+      <div class="row sliders">
+        <label>Speed <input type="range" id="speedSlider" min="0.25" max="4" step="0.25" value="1"><span id="speedLabel">1.0x</span></label>
+        <label>Display Size <input type="range" id="zoomSlider" min="50" max="200" step="5" value="100"><span id="zoomLabel">100%</span></label>
+      </div>
+      <div class="row presets">
+        <button class="preset active" data-zoom="100">100% · Fit</button>
+      </div>
+      <div class="row">
+        <button class="ctrlbtn" id="openOutputBtn">🖥 Open Output Window</button>
+      </div>
+    </div>
+
+    <p class="tips">
+      Keyboard, while this control window is focused: <b>↓</b> scroll down &middot; <b>↑</b> scroll up &middot; <b>Space</b> stop &middot; <b>+ / -</b> speed &middot; <b>F1–F4</b> display size.<br>
+      Drag the Output window to your second monitor / vMix source/ OBS Studio, then on that window press <b>F</b> for fullscreen. Its controls stay hidden until you move the mouse over it, so captures stay clean.
+    </p>
+  </main>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
